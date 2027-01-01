@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lalamove – Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="side rv">
+  <div class="logo"><!-- Logo penuh (burung + tulisan LALAMOVE) dalam 1 gambar: assets/logo/lalamove-logo.svg -->
+    <img class="brand-img" src="assets/logo/lalamove-logo.svg" alt="Lalamove" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'brand',textContent:'LALAMOVE'}))"><span class="ico" data-icon="sidebar-toggle"></span></div>
+  <div class="search"><span class="ico sm" data-icon="search"></span>Search<kbd>/</kbd></div>
+  <div class="lbl">MAIN MENU</div>
+  <nav class="nav">
+    <a class="on" href="#" data-view="dash"><span class="ico" data-icon="dashboard"></span>Dashboard</a>
+    <div class="grp">
+      <a href="#" data-view="fleet"><span class="ico" data-icon="fleet-drivers"></span>Fleet &amp; Drivers<span class="ch"></span></a>
+      <div class="sub"><a href="#" class="cur" data-sub="all">All Vehicles</a><a href="#" data-sub="trips">Active Trips / On-Duty</a><a href="#" data-sub="ver">Drivers Verifications</a><a href="#" data-sub="maint">Maintenance &amp; Repairs</a></div>
+    </div>
+    <div class="grp">
+      <a href="#" data-view="ship"><span class="ico" data-icon="shipments"></span>Shipments &amp; Deliveries<span class="ch"></span></a>
+      <div class="sub"><a href="#" class="cur" data-ssub="all">All Shipments</a><a href="#" data-ssub="delays">Delays &amp; Exceptions</a><a href="#" data-ssub="pod">Proof of Delivery</a><a href="#" data-ssub="sched">Scheduled Pickups</a></div>
+    </div>
+    <a href="#" data-view="wh"><span class="ico" data-icon="warehouse"></span>Warehouse &amp; Hub Ops</a>
+    <a href="#" data-view="rz"><span class="ico" data-icon="route-zone"></span>Route &amp; Zone Planing</a>
+    <a href="#" data-view="an"><span class="ico" data-icon="analytics"></span>Analytics / Reports</a>
+  </nav>
+  <div class="lbl" style="margin-top:12px">SUPPORT</div>
+  <nav class="nav">
+    <a href="#" data-view="tm"><span class="ico" data-icon="team"></span>Team &amp; Roles</a>
+    <a href="#" data-view="hp"><span class="ico" data-icon="help"></span>Help &amp; Support</a>
+  </nav>
+  <div class="sp"></div>
+  <nav class="nav">
+    <a href="#" data-view="se"><span class="ico" data-icon="settings"></span>Settings</a>
+    <a href="#" id="dm"><span class="ico" data-icon="moon"></span><span id="dmt">Dark Mode</span><span class="tg"></span></a>
+  </nav>
+  <div class="me"><div class="av sq8"><img src="assets/avatars/zaki-fauzan.jpg" alt="" onerror="this.remove()"></div><div><b>Zaki Fauzan</b><small>zakifauzannnn@gmail.com</small></div><span class="ico sm" style="margin-left:auto" data-icon="logout"></span></div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<main>
+  <div class="top rv"><h1 id="ttl">Dashboard</h1>
+    <div class="r">
+      <button class="sqb"><span class="ico" data-icon="refresh"></span></button>
+      <button class="sqb"><span class="ico" data-icon="bell"></span><i class="nd"></i></button>
+      <div class="usr"><div class="av sq8"><img src="assets/avatars/zaki-fauzan.jpg" alt="" onerror="this.remove()"></div><div><b>Zaki Fauzan</b><small>Operations Specialist</small></div><span class="ico sm" data-icon="chevron-down"></span></div>
+    </div>
+  </div>
+
+  <div id="v-dash" class="page">
+  <!-- KPI -->
+  <section class="card rv" style="--d:.1s">
+    <div class="hd" style="margin:0"><div class="mute clock"></div><span class="sel">Today</span></div>
+    <div class="kpis">
+      <div class="kpi"><div class="t"><span class="kic" data-icon="kpi-fleet"></span>Total Online Fleet Active<div class="bdw"><div class="bd">+20%</div><small>vs yesterday</small></div></div>
+        <div class="num" data-count="877560">0</div><div class="sub">720.652 on-trip - <span class="mute">156.908 idle</span></div></div>
+      <div class="kpi"><div class="t"><span class="kic" data-icon="kpi-order"></span>Total Order<div class="bdw"><div class="bd">+14%</div><small>vs yesterday</small></div></div>
+        <div class="num" data-count="1507333">0</div><div class="sub">Across all vehicle types</div></div>
+      <div class="kpi"><div class="t"><span class="kic" data-icon="kpi-driver"></span>Avg. Driver Match Time<div class="bdw"><div class="bd">-15s</div><small>vs yesterday</small></div></div>
+        <div class="num" data-count="105" data-fmt="time">0</div><div class="sub">Faster than SLA target</div></div>
+      <div class="kpi"><div class="t"><span class="kic" data-icon="kpi-complete"></span>Order Complete Rate<div class="bdw"><div class="bd rd">-0.3%</div><small>vs yesterday</small></div></div>
+        <div class="num" data-count="97.8" data-dec="1" data-suf="%">0</div><div class="sub">Target: 98.5%</div></div>
+    </div>
+  </section>
+
+  <!-- ROW 2 -->
+  <div class="grid r2">
+    <section class="card rv" style="--d:.2s">
+      <div class="hd line"><h3>Recent Orders</h3><span class="view">View</span></div>
+      <div class="flt"><span class="sel">Today</span><span class="sel">DKI Jakarta</span></div>
+      <div class="ro">
+        <div>
+          <div class="k">Active Orders:</div><div class="v"><span data-count="650122">0</span> Order</div>
+          <div class="k">Pending Orders:</div><div class="v"><span data-count="92">0</span> Order</div>
+          <div class="k">Orders Complete Rate:</div><div class="v"><span data-count="95.8" data-dec="1" data-suf="%">0</span></div>
+          <div class="k">vs Yesterday</div><span class="pill">+0.6%</span>
+        </div>
+        <div class="chart"><svg id="line" viewBox="0 0 330 285"></svg></div>
+      </div>
+    </section>
+
+    <section class="card rv" style="--d:.3s">
+      <div class="hd"><h3>Delivery Performance</h3><div class="nv"><span class="ico" id="mprev" data-icon="arrow-left-circle"></span><span id="rname">DKI Jakarta</span><span class="ico" id="mnext" data-icon="arrow-right-circle"></span></div></div>
+      <!-- Gambar peta: ganti --map-img di style.css (.map) atau taruh <img> di dalam .map -->
+      <div class="map" id="map">
+        <div class="leg">
+          <span style="--c:var(--green)">In Transit</span><span style="--c:var(--blue)">Picked Up</span>
+          <span style="--c:#ff5a00">Stationary</span><span style="--c:#ff9a00">Delayed</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ROW 3 -->
+  <div class="grid r3">
+    <section class="card rv" style="--d:.4s">
+      <div class="hd"><h3>Order Status</h3><span class="view">View</span></div>
+      <div class="donut"><svg viewBox="0 0 120 120" id="dn"></svg>
+        <div class="c"><b data-count="877560">0</b><small>Total Fleet Active</small></div></div>
+      <div class="st" id="stlg"></div>
+    </section>
+
+    <section class="card rv" style="--d:.5s">
+      <div class="hd"><h3>Active Fleet</h3><span class="view">View</span></div>
+      <div class="fleet" id="fleet"></div>
+    </section>
+
+    <section class="card rv" style="--d:.6s">
+      <div class="hd"><h3 style="line-height:1.25">Driver Dispatch<br>&amp; Contact</h3><span class="view">View</span></div>
+      <div id="drv"></div>
+    </section>
+  </div>
+  </div><!-- /v-dash -->
+
+  <!-- ============ FLEET & DRIVERS ============ -->
+  <div id="v-fleet" class="page" hidden>
+    <section class="card rv">
+      <div class="hd" style="margin:0"><div class="mute clock"></div><span class="sel">Today</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="t"><span class="kic" data-icon="kpi-fleet"></span>All Active Vehicles</div>
+          <div class="num" data-count="877560">0</div><div class="sub">Active Status</div></div>
+        <div class="kpi"><div class="t"><span class="kic" data-icon="kpi-order"></span>On-Trip</div>
+          <div class="num" data-count="720652">0</div><div class="sub"><b class="gr">82.1%</b> utilization</div></div>
+        <div class="kpi"><div class="t"><span class="kic" data-icon="kpi-driver"></span>Idle / Available</div>
+          <div class="num" data-count="156908">0</div><div class="sub">Ready for dispatch</div></div>
+        <div class="kpi"><div class="t"><span class="kic" data-icon="kpi-complete"></span>Maintenance &amp; Pending</div>
+          <div class="num" data-count="14230">0</div><div class="sub"><b class="am">1.6% offline / review</b></div></div>
+      </div>
+    </section>
+
+    <section id="fl-all" class="card rv sec" style="--d:.15s;margin-top:16px">
+      <div class="vh"><h3>All Types Vehicles</h3>
+        <div class="vtools">
+          <label class="vs"><span class="ico sm" data-icon="search"></span><input id="vq" type="text" placeholder="Search for license plate" autocomplete="off"></label>
+          <button class="tbtn"><span class="ico sm" data-icon="plus-circle"></span>Create new type</button>
+          <button class="tbtn"><span class="ico sm" data-icon="filter"></span>Filter<i class="cv"></i></button>
+          <div class="dd" id="dd">
+            <button class="tbtn" id="ddb"><span id="ddl">Domestic</span><i class="cv"></i></button>
+            <div class="ddm"><a class="cur" data-v="Domestic">Domestic</a><a data-v="International">International</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="vgrid" id="vgrid"></div>
+    </section>
+
+    <!-- ===== Active Trips / On-Duty ===== -->
+    <section id="fl-trips" class="card rv sec" style="margin-top:16px" hidden>
+      <div class="ft-grid">
+        <div class="ft-pan ft-list">
+          <div class="ft-hd"><h3>Fleet On Duty</h3><input id="ftq" type="text" placeholder="Search plate / route" autocomplete="off"><button class="ft-sb" id="fts" aria-label="Search"><span class="ico" data-icon="search"></span></button></div>
+          <div class="ft-scroll" id="ftl"></div>
+        </div>
+        <div class="ft-pan ft-drv" id="ftd"></div>
+        <div class="ft-pan ft-veh" id="ftv"></div>
+        <div class="ft-map" id="ftmap">
+          <svg class="ft-rs" viewBox="0 0 870 437" preserveAspectRatio="none"><path id="ftrp" d="M0 182 L96 188 L116 183 L160 196 L214 194 L268 212 L335 212 L400 205 L440 190 L500 190 L535 197 L556 200" fill="none" stroke="#ff5a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text id="ftrt" x="268" y="232" fill="#1565c0" font-size="12" font-weight="600" transform="rotate(-3 268 232)"></text><g id="ftdp" class="ft-dp"><g class="ft-dpi"><path d="M0 0 C-6 -9 -10 -14 -10 -19 A10 10 0 1 1 10 -19 C10 -14 6 -9 0 0Z" fill="#d9480f" stroke="#fff" stroke-width="1.5"/><circle cy="-19" r="4" fill="#fff"/></g></g></svg>
+          <div class="ft-mk" id="ftmk"><i></i><img class="ft-ic" alt=""></div>
+          <div class="ft-ctl">
+            <button class="ft-cb" id="mlc" aria-label="Locate"><span class="ico" data-icon="map-locate"></span></button>
+            <div class="ft-z"><button class="pl" id="mzp" aria-label="Zoom in"><i></i></button><span class="ft-zv" id="ftmz">100%</span><button class="mi" id="mzm" aria-label="Zoom out"><i></i></button></div>
+            <button class="ft-cb" id="mfs" aria-label="Fullscreen"><span class="ico" data-icon="map-fullscreen"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Drivers Verifications ===== -->
+    <section id="fl-ver" class="card rv sec" style="margin-top:16px" hidden>
+      <div class="vf-grid">
+        <div class="vf-left">
+          <div class="vf-pan vf-q">
+            <h3>Verification Queue</h3>
+            <label class="vf-s"><span class="ico sm" data-icon="search"></span><input id="vfq" type="text" placeholder="Search" autocomplete="off"></label>
+            <div class="vf-chips" id="vfc"></div>
+            <div class="vf-list" id="vfl"></div>
+          </div>
+          <div class="vf-pan vf-x">
+            <h3>Expiring Documents</h3>
+            <div class="vf-xl" id="vfx"></div>
+          </div>
+        </div>
+        <div class="vf-right">
+          <div class="vf-pan vf-d" id="vfd">
+            <div class="vf-dh" id="vfh"></div>
+            <div class="vf-cols">
+              <div class="vf-ck"><h3>Document Checklist</h3><div class="vf-kl" id="vfk"></div></div>
+              <div class="vf-pv"><h3>Document Preview</h3>
+                <div class="vf-pc"><div class="vf-ph"><span id="vfpt"></span><button class="vf-dl" id="vfdl">Download</button></div><div class="vf-pi" id="vfpi"></div></div>
+                <div class="vf-nt"><textarea id="vfn" placeholder="Reviewer notes (optional)"></textarea></div>
+                <div class="vf-ac"><button class="vf-btn ap" id="vfap">Approve</button><button class="vf-btn rq" id="vfrq">Request Revision</button><button class="vf-btn rj" id="vfrj">Reject</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="vf-pan vf-st">
+            <div class="vf-s1"><span class="l">Pending Review</span><div><div class="n" id="vs-p" data-count="97">0</div><small>9 new today</small></div></div>
+            <div class="vf-s1"><span class="l">Approved Today</span><div><div class="n" id="vs-a" data-count="124">0</div><small>+12% vs Yesterday</small></div></div>
+            <div class="vf-s1"><span class="l">Need Revision</span><div><div class="n" id="vs-n" data-count="17">0</div><small>Waiting for driver</small></div></div>
+            <div class="vf-s1"><span class="l">Expiring in 30 Days</span><div><div class="n" id="vs-x" data-count="53">0</div><small>Document to review</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Maintenance & Repairs ===== -->
+    <section id="fl-mt" class="card rv sec" style="margin-top:16px" hidden>
+      <div class="vf-grid mt-grid">
+        <div class="vf-pan vf-q mt-q">
+          <h3 id="mtt">Verification Queue</h3>
+          <label class="vf-s"><span class="ico sm" data-icon="search"></span><input id="mtq" type="text" placeholder="Search" autocomplete="off"></label>
+          <div class="vf-chips" id="mtc"></div>
+          <div class="vf-list" id="mtl"></div>
+        </div>
+        <div class="vf-pan mt-d" id="mtd"><div class="mt-sc" id="mts"></div></div>
+      </div>
+    </section>
+
+    <section id="fl-soon" class="card rv sec" style="margin-top:16px" hidden><h3 id="fl-soont">Coming soon</h3><p class="mute" style="margin-top:6px">Halaman ini belum dibuat.</p></section>
+  </div>
+
+  <!-- ============ SHIPMENTS & DELIVERIES ============ -->
+  <div id="v-ship" class="page" hidden>
+    <section class="card rv">
+      <div class="hd" style="margin:0"><div class="mute clock"></div><span class="sel">Today</span></div>
+      <div class="kpis" id="shkp">
+        <div class="kpi"><div class="t">Total Shipments</div><div class="num" data-count="1248">0</div><div class="sub"><b class="gr">+ 8%</b> vs Yesterday</div></div>
+        <div class="kpi"><div class="t">In Transit</div><div class="num" data-count="640">0</div><div class="sub">51% of all Shipments</div></div>
+        <div class="kpi"><div class="t">Delivered Today</div><div class="num" data-count="360">0</div><div class="sub">96.2% on time</div></div>
+        <div class="kpi"><div class="t">Delayed / Failed</div><div class="num" data-count="50">0</div><div class="sub">Need Attention</div></div>
+      </div>
+    </section>
+
+    <section id="sh-all" class="card rv sec" style="margin-top:16px">
+      <div class="sh-grid">
+        <div class="sh-pan sh-l">
+          <div class="sh-hd">
+            <h3>All Shipments</h3>
+            <label class="sh-s"><input id="shq" type="text" placeholder="Search tracking no..." autocomplete="off"></label>
+            <button class="sh-b" id="shfl">Filter</button>
+            <button class="sh-b" id="shtd">Today</button>
+            <button class="sh-b" id="shex">Export</button>
+            <button class="sh-b pri" id="shcr"><i>+</i>Create Shipment</button>
+          </div>
+          <div class="vf-chips sh-chips" id="shch"></div>
+          <div class="sh-tb">
+            <div class="sh-row sh-th"><span>Tracking No.</span><span>Sender / Receiver</span><span>Route</span><span>Driver</span><span>ETA</span><span>Status</span></div>
+            <div class="sh-body" id="shbd"></div>
+          </div>
+          <div class="sh-ft"><span id="shin"></span><div class="sh-pg" id="shpg"></div></div>
+        </div>
+        <div class="sh-pan sh-r" id="shdt"></div>
+      </div>
+    </section>
+
+    <section id="ex-sec" class="card rv sec" style="margin-top:16px" hidden>
+      <div class="vf-grid ex-grid">
+        <div class="vf-left">
+          <div class="vf-pan vf-q">
+            <h3>Exceptions Queue</h3>
+            <label class="vf-s"><span class="ico sm" data-icon="search"></span><input id="exq" type="text" placeholder="Search tracking no. or cause" autocomplete="off"></label>
+            <div class="vf-chips" id="exc"></div>
+            <div class="vf-list" id="exl"></div>
+          </div>
+          <div class="vf-pan ex-t"><h3>Top Causes Today</h3><div class="ex-bars" id="exb"></div></div>
+        </div>
+        <div class="vf-pan ex-d" id="exd"><div class="ex-sc" id="exs"></div></div>
+      </div>
+    </section>
+
+    <section id="pd-sec" class="card rv sec" style="margin-top:16px" hidden>
+      <div class="pd-grid">
+        <div class="pd-pan pd-l">
+          <div class="pd-hd"><h3>Delivery List</h3><div class="vf-chips pd-chips" id="pdc"></div></div>
+          <label class="pd-s"><input id="pdq" type="text" placeholder="Search tracking no..." autocomplete="off"></label>
+          <div class="pd-tb">
+            <div class="pd-row pd-th"><span>Tracking No.</span><span>Receiver</span><span>Driver</span><span>Time</span><span>Status</span></div>
+            <div class="pd-body" id="pdb"></div>
+          </div>
+        </div>
+        <div class="pd-pan pd-r" id="pdd"></div>
+      </div>
+    </section>
+
+    <section id="sp-sec" class="card rv sec" style="margin-top:16px" hidden>
+      <div class="sp-grid">
+        <div class="sp-pan sp-l">
+          <div class="sp-hd">
+            <h3>Pickup Schedule</h3>
+            <label class="sp-s"><input id="spq" type="text" placeholder="Search pickup or sender..." autocomplete="off"></label>
+            <button class="sh-b" id="spf">Filter</button>
+            <button class="sh-b pri" id="spc"><i>+</i>Create Pickup</button>
+          </div>
+          <div class="sp-days" id="spd"></div>
+          <div class="vf-chips sp-chips" id="spch"></div>
+          <div class="sp-tb">
+            <div class="sp-row sp-th"><span>Time</span><span>Sender</span><span>Package</span><span>Driver</span><span>Status</span></div>
+            <div class="sp-body" id="spb"></div>
+          </div>
+        </div>
+        <div class="sp-pan sp-r" id="spr"></div>
+      </div>
+    </section>
+
+    <section id="sh-soon" class="card rv sec" style="margin-top:16px" hidden><h3 id="sh-soont">Coming soon</h3><p class="mute" style="margin-top:6px">Halaman ini belum dibuat.</p></section>
+  </div>
+
+  <!-- ============ WAREHOUSE & HUB OPS ============ -->
+  <div id="v-wh" class="page" hidden>
+    <section class="card rv">
+      <div class="hd" style="margin:0"><div class="mute clock"></div><span class="sel">Today</span></div>
+      <div class="kpis" id="whk"></div>
+    </section>
+    <section class="card rv" style="margin-top:16px;padding:16px">
+      <div class="wh-grid">
+        <div class="wh-pan wh-l">
+          <div class="wh-hd">
+            <h3>Hub Network</h3>
+            <label class="wh-s"><input id="whq" type="text" placeholder="Search hub or city..." autocomplete="off"></label>
+            <button class="sh-b" id="whm">Map View</button>
+            <button class="sh-b pri" id="wha"><i>+</i>Add Hub</button>
+          </div>
+          <div class="wh-rg" id="whr"></div>
+          <div class="vf-chips wh-chips" id="whc"></div>
+          <div class="wh-list" id="whl"></div>
+        </div>
+        <div class="wh-pan wh-r" id="whd"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ ROUTE & ZONE PLANNING ============ -->
+  <div id="v-rz" class="page" hidden>
+    <section class="card rv rz-top">
+      <div class="rz-hd"><span>Wednesday, <b>August 06 - 09.25 AM</b></span><select aria-label="Period"><option>Today</option><option>This week</option></select></div>
+      <div class="kpis" id="rzk"></div>
+    </section>
+    <section class="card rv rz-main" style="--d:.1s">
+      <div class="rz-pn rz-l">
+        <h3>Route List</h3>
+        <label class="rz-s"><span class="ico sm" data-icon="search"></span><input id="rzq" type="text" placeholder="Search tracking..." autocomplete="off"></label>
+        <div class="rz-li" id="rzli"></div>
+      </div>
+      <div class="rz-mid">
+        <div class="rz-map" id="rzm"></div>
+        <div class="rz-pn rz-gt"><div class="rz-gh"><h3>Route List</h3><small>6.00 am - 6.00 pm</small></div><div id="rzg"></div></div>
+      </div>
+      <div class="rz-pn rz-r" id="rzr"></div>
+    </section>
+  </div>
+
+  <div id="v-an" class="page" hidden>
+    <section class="card rv rz-top">
+      <div class="rz-hd"><span id="and"></span><span class="an-sel"><select aria-label="Period"><option>Last 30 days</option></select> <select aria-label="Region"><option>All regions</option></select></span></div>
+      <div class="kpis" id="ank"></div>
+    </section>
+    <section class="card rv an-grid an-g1" style="--d:.1s">
+      <div class="rz-pn"><div class="an-hd"><h3>Completed Trips per Day</h3><div class="an-chips" id="anr"></div></div><div class="an-bars" id="anb"></div></div>
+      <div class="rz-pn"><h3>By Vehicle Type</h3><div id="ant"></div></div>
+    </section>
+    <section class="card rv an-grid an-g2" style="--d:.2s">
+      <div class="rz-pn">
+        <div class="an-hd"><h3>Completed Fleet</h3><div class="an-tools"><input id="anq" type="text" placeholder="Search plate, driver or route" autocomplete="off"><button id="anf" class="an-btn">Filter</button><button class="an-btn pri" data-x="fleet">Export</button></div></div>
+        <div class="an-chips" id="anc"></div>
+        <div class="an-tw"><table class="an-t"><thead><tr><th>Vehicle</th><th>Driver</th><th>Main route</th><th>Trips</th><th>On-time</th><th>Avg. time</th><th>Distance</th></tr></thead><tbody id="anrows"></tbody></table></div>
+        <div class="an-ft"><span id="aninfo" class="mute"></span><div class="an-chips" id="anpg"></div></div>
+      </div>
+      <div class="an-side">
+        <div class="rz-pn"><h3>Top Performers</h3><div id="antop"></div></div>
+        <div class="rz-pn"><h3>Quick Reports</h3><div id="anqr"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="v-tm" class="page" hidden>
+    <section class="card rv rz-top"><div class="kpis" id="tmk"></div></section>
+    <section class="card rv tm-main" style="--d:.1s">
+      <div class="rz-pn tm-teams"><h3>Teams</h3><input id="tmq" class="tm-in" type="text" placeholder="Search team or member" autocomplete="off"><div id="tmlist"></div></div>
+      <div class="rz-pn">
+        <div class="tm-hd"><div><h2 id="tmname"></h2><small class="mute" id="tmsup"></small></div><div><button class="an-btn" id="tmset">Team Settings</button> <button class="an-btn pri" id="tminv">Invite Member</button></div></div>
+        <div class="tm-add" id="tmadd" hidden><input class="tm-in" id="tmnew" placeholder="Member name"><input class="tm-in" id="tmrole" placeholder="Role"><button class="an-btn pri" id="tmok">Send invite</button></div>
+        <div class="tm-grid">
+          <div class="tm-bx"><h4>Members &amp; Roles</h4><div class="an-tw"><table class="an-t tm-t"><thead><tr><th>Member</th><th>Role</th><th>Access</th><th>Status</th></tr></thead><tbody id="tmrows"></tbody></table></div></div>
+          <div class="tm-bx"><h4>Team Documents</h4><label class="tm-drop" data-drop="doc"><b>Drop files here</b> or browse<br>PDF, DOCX or XLSX, up to 25 MB<input type="file" id="tmfile" accept=".pdf,.docx,.xlsx" multiple hidden></label><div id="tmdocs"></div></div>
+          <div class="tm-bx"><h4>Submit Report to Supervisor</h4>
+            <div class="tm-2"><label>Report type<select class="tm-in" id="tmtype"><option>Daily Operations Report</option><option>Weekly Summary</option><option>Incident Report</option></select></label><label>Send to<input class="tm-in" id="tmto" value="Budi Santoso, Regional Operations Manager"></label></div>
+            <label>Notes<textarea class="tm-in" id="tmnote" rows="4" placeholder="Short summary for your supervisor"></textarea></label>
+            <label class="tm-drop" data-drop="rep"><span id="tmatt"><b>Attach report file</b> or drop it here</span><input type="file" id="tmrfile" hidden></label>
+            <button class="an-btn" id="tmdraft">Save Draft</button> <button class="an-btn pri" id="tmsend">Send Report</button></div>
+          <div class="tm-bx"><h4>Recent Reports</h4><div id="tmrep"></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="v-hp" class="page" hidden>
+    <section class="card rv hp-top">
+      <h2>How can we help you?</h2><p class="mute">Search the help center or pick a topic below.</p>
+      <input id="hpq" class="tm-in" type="text" placeholder="Search articles, guides and questions" autocomplete="off">
+      <div class="an-chips" id="hpc"></div>
+      <div class="rz-pn hp-st"><b>System status</b><span><i></i>Tracking &amp; GPS <b>Operational</b></span><span><i></i>Dispatch <b>Operational</b></span><span><i></i>Payments <b>Operational</b></span><span><i class="y"></i>Notifications <b>Degraded</b></span></div>
+    </section>
+    <section class="card rv hp-main" style="--d:.1s">
+      <div class="hp-col">
+        <div class="rz-pn"><h3>Popular Questions</h3><div id="hpfaq"></div></div>
+        <div class="rz-pn hp-form"><h3>Create a Ticket</h3>
+          <div class="tm-2"><label>Subject<input class="tm-in" id="hps" placeholder="Short summary of the problem"></label><label>Category<select class="tm-in" id="hpcat"><option>Fleet &amp; Drivers</option><option>Shipments</option><option>Billing</option><option>Reports</option><option>Account &amp; Security</option></select></label>
+          <label>Priority<select class="tm-in" id="hpp"><option>Low</option><option selected>Normal</option><option>High</option><option>Urgent</option></select></label><label>Related shipment or vehicle (optional)<input class="tm-in" id="hpr" placeholder="LM-2612-0476 or TRCK-10"></label></div>
+          <label>Description<textarea class="tm-in" id="hpd" rows="4" placeholder="What happened, and what did you expect?"></textarea></label>
+          <label class="hp-drop" id="hpz"><span id="hpatt"></span><input type="file" id="hpf" accept="image/*" multiple hidden></label>
+          <button class="an-btn" id="hpx">Cancel</button> <button class="an-btn pri" id="hpok">Submit Ticket</button>
+        </div>
+      </div>
+      <div class="hp-col">
+        <div class="rz-pn"><h3>Contact Support</h3><div id="hpcon"></div></div>
+        <div class="rz-pn"><div class="an-hd"><h3>My Tickets</h3><button class="an-btn" id="hpall">View all</button></div><div id="hpt"></div></div>
+        <div class="rz-pn"><h3>Guides &amp; Downloads</h3><div id="hpg"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="v-se" class="page" hidden>
+    <section class="card rv se">
+      <nav class="se-nav" id="senav"><h3>Settings</h3></nav>
+      <div class="se-body" id="sebody"></div>
+      <input type="file" id="sefile" accept="image/*" hidden>
+    </section>
+  </div>
+
+  <!-- halaman lain (belum dibuat) -->
+  <div id="v-soon" class="page" hidden><section class="card rv"><h3>Coming soon</h3><p class="mute" style="margin-top:6px">Halaman ini belum dibuat.</p></section></div>
+</main>
+</div>
+<div class="ft-mod" id="ftm" hidden><div class="ft-md"><button class="ft-x" id="ftx" aria-label="Close">×</button><h4 id="ftmt"></h4><div class="ft-ph" id="ftmb"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
