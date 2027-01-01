@@ -784,16 +784,16 @@ const PDKPI={'Verified':'pk-c','Needs review':'pk-n','Disputed':'pk-d','Missing'
 /* [tracking, receiver, driver, jam, status, {detail}] */
 const PDD=[
 ['TRCK-05-0431','PT. Sinar Pangan Nusantara','Gavin Bennett','10.25','Needs review',{sg:'Budi Santoso (Security)',at:'10.25, before ETA',gps:'35 m from address',otp:'Matched',cond:'Dented packaging',to:'Received at security post',n:4}],
-['TRCK-05-0432','PT. Harapan Citra Textile','Ian Callahan','11.10','Verified'],
-['TRCK-05-0433','Jakarta Furniture Modern','Elias Hart','11.30','Verified'],
-['TRCK-05-0434','Toko Buku Pelita','Arthur Vance','10.10','Needs review'],
-['TRCK-05-0435','Sekolah Al-Hilal Jakarta','Sebastian Don','09.15','Missing'],
-['TRCK-05-0436','PT. Mitra Bangunan Nusantara','Malik Moskova','09.25','Verified'],
-['TRCK-05-0437','Dapur Jakarta Nasional','Felix Mercer','09.45','Verified'],
-['TRCK-05-0439','PT. Jaya Perkasa Purnama','Marco Santoso','11.50','Needs review'],
-['TRCK-05-0440','Toko Keramik Nusantara','Dimas Prakoso','09.58','Missing'],
-['TRCK-05-0441','Glasgow Salmon Farming','Hendra Wijaya','01.45','Verified'],
-['TRCK-05-0442','Global Technology Indonesia','Kenji Watanabe','10.30','Needs review']];
+['TRCK-08-0432','PT. Harapan Citra Textile','Ian Callahan','11.10','Verified'],
+['TRCK-14-0433','Jakarta Furniture Modern','Elias Hart','11.30','Verified'],
+['TRCK-01-0434','Toko Buku Pelita','Arthur Vance','10.10','Needs review'],
+['TRCK-01-0435','Sekolah Al-Hilal Jakarta','Sebastian Don','09.15','Missing'],
+['TRCK-02-0436','PT. Mitra Bangunan Nusantara','Malik Moskova','09.25','Verified'],
+['TRCK-09-0437','Dapur Jakarta Nasional','Felix Mercer','09.45','Verified'],
+['TRCK-10-0439','PT. Jaya Perkasa Purnama','Marco Santoso','11.50','Needs review'],
+['TRCK-04-0440','Toko Keramik Nusantara','Dimas Prakoso','09.58','Missing'],
+['TRCK-11-0441','Glasgow Salmon Farming','Hendra Wijaya','01.45','Verified'],
+['TRCK-14-0442','Global Technology Indonesia','Kenji Watanabe','10.30','Needs review']];
 /* baris tambahan (supaya list bisa di-scroll) diambil dari data shipments */
 SH.filter(s=>s.id!=='-'&&s.dr!=='Unassigned').slice(12,25).forEach((s,i)=>PDD.push([s.id,s.sd,s.dr,s.eta.replace(/ (am|pm)/,''),['Verified','Needs review','Verified','Missing','Verified','Needs review'][i%6]]));
 const PDSG=['Budi Santoso (Security)','Siti Rahma (Receptionist)','Agus Prasetyo (Warehouse Staff)','Dewi Lestari (Store Manager)','Rudi Hartono (Security)','Nina Marlina (Admin)'];
@@ -811,7 +811,7 @@ const POX='jpg,png,jpeg,webp';
 /* nomor POD (4 digit terakhir) -> nama file di assets/pod */
 const PODF={'0431':'05','0432':'08','0433':'14','0434':'01','0436':'10','0437':'09','0439':'10','0441':'11','0442':'14','0443':'03','0444':'13','0445':'05','0447':'11','0448':'01','0449':'04','0450':'07','0451':'19','0453':'02','0454':'01','0455':'05'};
 const podF=id=>{const n=id.slice(-4);return PODF[n]?`trck-${PODF[n]}-${n}`:slug(id)};
-function podErr(i){const x=(i.dataset.x||POX).split(','),n=+i.dataset.n+1;if(n<x.length){i.dataset.n=n;i.src=i.dataset.b+'.'+x[n]}else{i.onerror=null;const s=document.createElement('span');s.className='pd-up';s.textContent=i.dataset.pl?'Upload: '+i.dataset.b+'.'+x[0]:'';i.replaceWith(s)}}
+function podErr(i){const x=(i.dataset.x||POX).split(','),n=+i.dataset.n+1;if(n<x.length){i.dataset.n=n;i.src=i.dataset.b+'.'+x[n]}else if(i.dataset.b.includes('/trck-')){/* GitHub bedain huruf besar/kecil: coba TRCK- juga */i.dataset.b=i.dataset.b.replace('/trck-','/TRCK-');i.dataset.n=0;i.src=i.dataset.b+'.'+x[0]}else{i.onerror=null;const s=document.createElement('span');s.className='pd-up';s.textContent=i.dataset.pl?'Upload: '+i.dataset.b+'.'+x[0]:'';i.replaceWith(s)}}
 const podI=(b,ph,x)=>{const e=(x||POX).split(',');return `<img src="${b}.${e[0]}" alt="" data-b="${b}" data-n="0"${x?` data-x="${x}"`:''}${ph?' data-pl="1"':''} onerror="podErr(this)">`};
 const pdFind=k=>PDR.find(x=>x.k===k);
 const pdVis=()=>{const q=PDS.q.trim().toLowerCase();return PDR.filter(r=>(PDS.f==='all'||r.st===PDS.f)&&(!q||(r.id+' '+r.rc+' '+r.dr).toLowerCase().includes(q)))};
@@ -977,13 +977,13 @@ const WHD=[
 ['rungkut-mega-hub','Rungkut Mega Hub','Rungkut, Surabaya','East Java','java','Mega Hub','Attention','Surabaya, Sidoarjo and Gresik'],
 ['singosari-hub','Singosari Hub','Singosari, Malang','East Java','java','Hub','Operational','Malang Raya and Pasuruan'],
 ['plumbon-hub','Plumbon Hub','Plumbon, Cirebon','West Java','java','Hub','Operational','Cirebon, Indramayu and Kuningan'],
-['amplas-mega-hub','Amplas Mega Hub','Amplas, Medan','North Sumatera','medan','Mega Hub','Busy','Medan, Deli Serdang and the Trans-Sumatera line-haul'],
-['marelan-hub','Marelan Hub','Marelan, Medan','North Sumatera','medan','Hub','Operational','North Medan and the Belawan port area'],
-['binjai-hub','Binjai Hub','Binjai City, Binjai','North Sumatera','medan','Hub','Operational','Binjai and Langkat'],
-['lubuk-pakam-hub','Lubuk Pakam Hub','Lubuk Pakam, Deli Serdang','North Sumatera','medan','Sort Center','Attention','Deli Serdang and Serdang Bedagai'],
-['kertapati-hub','Kertapati Hub','Kertapati, Palembang','South Sumatera','sumsel','Distribution Center','Operational','Palembang and Banyuasin'],
-['jakabaring-hub','Jakabaring Hub','Jakabaring, Palembang','South Sumatera','sumsel','Sort Center','Busy','South Palembang and Ogan Ilir'],
-['prabumulih-hub','Prabumulih Hub','East Prabumulih, Prabumulih','South Sumatera','sumsel','Hub','Attention','Prabumulih, Muara Enim and Lahat']];
+['amplas-mega-hub','Amplas Mega Hub','Amplas, Medan','North Sumatra','medan','Mega Hub','Busy','Medan, Deli Serdang and the Trans-Sumatra line-haul'],
+['marelan-hub','Marelan Hub','Marelan, Medan','North Sumatra','medan','Hub','Operational','North Medan and the Belawan port area'],
+['binjai-hub','Binjai Hub','Binjai City, Binjai','North Sumatra','medan','Hub','Operational','Binjai and Langkat'],
+['lubuk-pakam-hub','Lubuk Pakam Hub','Lubuk Pakam, Deli Serdang','North Sumatra','medan','Sort Center','Attention','Deli Serdang and Serdang Bedagai'],
+['kertapati-hub','Kertapati Hub','Kertapati, Palembang','South Sumatra','sumsel','Distribution Center','Operational','Palembang and Banyuasin'],
+['jakabaring-hub','Jakabaring Hub','Jakabaring, Palembang','South Sumatra','sumsel','Sort Center','Busy','South Palembang and Ogan Ilir'],
+['prabumulih-hub','Prabumulih Hub','East Prabumulih, Prabumulih','South Sumatra','sumsel','Hub','Attention','Prabumulih, Muara Enim and Lahat']];
 const WHMG=['Anton Wijaya','Siska Permata','Bambang Hartono','Rini Kusumawati','Yusuf Maulana','Dewi Anggraini','Fajar Nugroho','Lestari Handayani','Hendra Saputra'];
 const WHFC=['24/7 Operations','Parcel Sorting Line','Loading Docks','CCTV & Access Control','Forklift Fleet','Fire Safety System','Cold Storage','Returns Handling'];
 const WHAL=['Inbound queue at Dock 3 is over 40 min','Sorting line B is running at 60% capacity','Dock 4 under maintenance until 02.00 pm','Overflow trucks waiting at the main gate','Cold storage temperature check due at 03.00 pm'];
