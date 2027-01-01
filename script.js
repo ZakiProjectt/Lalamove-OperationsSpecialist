@@ -977,13 +977,13 @@ const WHD=[
 ['rungkut-mega-hub','Rungkut Mega Hub','Rungkut, Surabaya','East Java','java','Mega Hub','Attention','Surabaya, Sidoarjo and Gresik'],
 ['singosari-hub','Singosari Hub','Singosari, Malang','East Java','java','Hub','Operational','Malang Raya and Pasuruan'],
 ['plumbon-hub','Plumbon Hub','Plumbon, Cirebon','West Java','java','Hub','Operational','Cirebon, Indramayu and Kuningan'],
-['amplas-mega-hub','Amplas Mega Hub','Amplas, Medan','North Sumatra','medan','Mega Hub','Busy','Medan, Deli Serdang and the Trans-Sumatra line-haul'],
-['marelan-hub','Marelan Hub','Marelan, Medan','North Sumatra','medan','Hub','Operational','North Medan and the Belawan port area'],
-['binjai-hub','Binjai Hub','Binjai City, Binjai','North Sumatra','medan','Hub','Operational','Binjai and Langkat'],
-['lubuk-pakam-hub','Lubuk Pakam Hub','Lubuk Pakam, Deli Serdang','North Sumatra','medan','Sort Center','Attention','Deli Serdang and Serdang Bedagai'],
-['kertapati-hub','Kertapati Hub','Kertapati, Palembang','South Sumatra','sumsel','Distribution Center','Operational','Palembang and Banyuasin'],
-['jakabaring-hub','Jakabaring Hub','Jakabaring, Palembang','South Sumatra','sumsel','Sort Center','Busy','South Palembang and Ogan Ilir'],
-['prabumulih-hub','Prabumulih Hub','East Prabumulih, Prabumulih','South Sumatra','sumsel','Hub','Attention','Prabumulih, Muara Enim and Lahat']];
+['amplas-mega-hub','Amplas Mega Hub','Amplas, Medan','North Sumatera','medan','Mega Hub','Busy','Medan, Deli Serdang and the Trans-Sumatera line-haul'],
+['marelan-hub','Marelan Hub','Marelan, Medan','North Sumatera','medan','Hub','Operational','North Medan and the Belawan port area'],
+['binjai-hub','Binjai Hub','Binjai City, Binjai','North Sumatera','medan','Hub','Operational','Binjai and Langkat'],
+['lubuk-pakam-hub','Lubuk Pakam Hub','Lubuk Pakam, Deli Serdang','North Sumatera','medan','Sort Center','Attention','Deli Serdang and Serdang Bedagai'],
+['kertapati-hub','Kertapati Hub','Kertapati, Palembang','South Sumatera','sumsel','Distribution Center','Operational','Palembang and Banyuasin'],
+['jakabaring-hub','Jakabaring Hub','Jakabaring, Palembang','South Sumatera','sumsel','Sort Center','Busy','South Palembang and Ogan Ilir'],
+['prabumulih-hub','Prabumulih Hub','East Prabumulih, Prabumulih','South Sumatera','sumsel','Hub','Attention','Prabumulih, Muara Enim and Lahat']];
 const WHMG=['Anton Wijaya','Siska Permata','Bambang Hartono','Rini Kusumawati','Yusuf Maulana','Dewi Anggraini','Fajar Nugroho','Lestari Handayani','Hendra Saputra'];
 const WHFC=['24/7 Operations','Parcel Sorting Line','Loading Docks','CCTV & Access Control','Forklift Fleet','Fire Safety System','Cold Storage','Returns Handling'];
 const WHAL=['Inbound queue at Dock 3 is over 40 min','Sorting line B is running at 60% capacity','Dock 4 under maintenance until 02.00 pm','Overflow trucks waiting at the main gate','Cold storage temperature check due at 03.00 pm'];
